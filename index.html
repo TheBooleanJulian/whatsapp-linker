@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WaLink — WhatsApp Link Manager</title>
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Auth screen -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand" style="justify-content:center; margin-bottom: 22px;">
+        <span class="brand-mark">{JC}</span>
+        <div class="brand-text">
+          <h1>WaLink</h1>
+          <p>Shortened WhatsApp links, editable anytime</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active">Log in</button>
+        <button id="tabSignup" class="auth-tab">Sign up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" required autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" required autocomplete="current-password" />
+        </label>
+        <p id="loginError" class="auth-error hidden"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Log in</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="signupEmail" required autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>Password <em>(min. 8 characters)</em></span>
+          <input type="password" id="signupPassword" required autocomplete="new-password" minlength="8" />
+        </label>
+        <p id="signupError" class="auth-error hidden"></p>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">{JC}</span>
+        <div class="brand-text">
+          <h1>WaLink</h1>
+          <p>Shortened WhatsApp links, editable anytime</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="userEmail" class="user-email"></span>
+        <button id="newLinkBtn" class="btn btn-primary">+ New Link</button>
+        <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="emptyState" class="empty-state hidden">
+        <p>No links yet. Create your first WhatsApp click-to-chat link.</p>
+      </div>
+      <div id="linkGrid" class="link-grid"></div>
+    </main>
+  </div>
+
+  <!-- Create / Edit modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Link</h2>
+        <button id="modalClose" class="icon-btn">✕</button>
+      </div>
+      <form id="linkForm" class="modal-body">
+        <input type="hidden" id="editCode" />
+
+        <label class="field">
+          <span>Label <em>(internal reference only)</em></span>
+          <input type="text" id="fieldLabel" placeholder="e.g. Homepage hero CTA" />
+        </label>
+
+        <label class="field">
+          <span>WhatsApp number <em>(with country code, no + or spaces)</em></span>
+          <input type="text" id="fieldPhone" placeholder="6598566543" required />
+        </label>
+
+        <label class="field">
+          <span>Custom message</span>
+          <textarea id="fieldMessage" rows="6" placeholder="Hi Accurova! I'm keen to book a shoot..."></textarea>
+        </label>
+
+        <label class="field" id="customCodeField">
+          <span>Custom short code <em>(optional, letters/numbers/-/_)</em></span>
+          <input type="text" id="fieldCode" placeholder="leave blank for random code" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
