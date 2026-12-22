@@ -43,7 +43,9 @@ WaLink creates shortened WhatsApp click-to-chat links with a custom, editable me
 
 ## Screenshots
 
-_Screenshots coming soon._
+Shown with demo links and numbers.
+
+![Link list with click counts and copy, edit and delete buttons](docs/screenshots/links.png)
 
 ## Quick Start
 
